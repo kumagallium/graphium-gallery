@@ -1,0 +1,7 @@
+dist/
+node_modules/
+graphium/
+.DS_Store
+# Claude Code 向けのローカルのルール（公開しない）
+CLAUDE.md
+.claude/

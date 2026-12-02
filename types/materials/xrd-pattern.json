@@ -1,0 +1,23 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "id": "xrd-pattern",
+  "version": "1.0.0",
+  "name": { "en": "XRD pattern", "ja": "XRD パターン" },
+  "description": {
+    "en": "X-ray diffraction: thin lines without markers, 2θ on the x axis and intensity in arbitrary units.",
+    "ja": "X 線回折。マーカーなしの細い線。横軸は 2θ、縦軸は任意単位の強度。"
+  },
+  "slots": [
+    { "role": "x", "label": { "en": "2θ (deg)", "ja": "2θ（度）" }, "match": ["2theta", "2θ", "two theta", "angle"] },
+    { "role": "y", "label": { "en": "Intensity", "ja": "強度" }, "match": ["intensity", "counts", "cps"], "multiple": true }
+  ],
+  "config": {
+    "chartType": "line",
+    "xAxisName": "2\\it{θ} (deg)",
+    "yAxisName": "Intensity (a.u.)",
+    "xAxisKind": "value",
+    "showFrame": true
+  },
+  "seriesStyle": { "lineWidth": "thin", "showSymbol": false }
+}

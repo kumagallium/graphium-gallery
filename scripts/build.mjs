@@ -1,0 +1,70 @@
+// ギャラリーの公開物（dist/）を作る。検証（validate.mts）を通ったあとに走らせる。
+//
+// dist/index.json      … 一覧。Graphium が Pages のビルドで写して読む約束の形（下の INDEX_FORMAT）
+// dist/types/<id>.json … 型そのもの（中身は types/ のファイルと同じ）
+// dist/index.html ほか … ギャラリーのページ（site/ をそのまま置く）
+
+import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+
+/** 一覧の形式。項目を足すのは自由、消す・意味を変えるときは formatVersion を上げる */
+const INDEX_FORMAT = "graphium-gallery-index";
+const INDEX_FORMAT_VERSION = 1;
+/** 図の型を読めるようになった Graphium の版（formatVersion 1 の型と error スロット） */
+const MIN_APP_VERSION = "0.184.0";
+
+const root = resolve(import.meta.dirname, "..");
+const dist = join(root, "dist");
+const fields = JSON.parse(readFileSync(join(root, "fields.json"), "utf8"));
+
+rmSync(dist, { recursive: true, force: true });
+mkdirSync(join(dist, "types"), { recursive: true });
+
+const types = [];
+for (const field of readdirSync(join(root, "types")).sort()) {
+  const dir = join(root, "types", field);
+  if (!statSync(dir).isDirectory()) continue;
+  for (const file of readdirSync(dir).filter((f) => f.endsWith(".json")).sort()) {
+    const text = readFileSync(join(dir, file), "utf8");
+    const t = JSON.parse(text);
+    writeFileSync(join(dist, "types", `${t.id}.json`), text);
+    types.push({
+      id: t.id,
+      version: t.version,
+      formatVersion: t.formatVersion,
+      minAppVersion: MIN_APP_VERSION,
+      field,
+      name: t.name,
+      description: t.description ?? null,
+      path: `types/${t.id}.json`,
+      features: featuresOf(t),
+    });
+  }
+}
+
+writeFileSync(
+  join(dist, "index.json"),
+  JSON.stringify(
+    { format: INDEX_FORMAT, formatVersion: INDEX_FORMAT_VERSION, generatedAt: new Date().toISOString(), fields, types },
+    null,
+    2,
+  ) + "\n",
+);
+cpSync(join(root, "site"), dist, { recursive: true });
+console.log(`built dist/ with ${types.length} type(s)`);
+
+/** ページの札に出す、型が使っている表現（値の意味は site/app.js の FEATURE_LABELS） */
+function featuresOf(t) {
+  const c = t.config ?? {};
+  const s = t.seriesStyle ?? {};
+  const out = [];
+  if (c.chartType) out.push(`chart:${c.chartType}`);
+  if (c.xAxisDetail?.inverse || c.yAxisDetail?.inverse) out.push("reversed-axis");
+  if (c.xAxisDetail?.log || c.yAxisDetail?.log) out.push("log-axis");
+  if (c.equalAspect) out.push("equal-aspect");
+  if (s.connect === "data") out.push("row-order");
+  if (s.step) out.push("step");
+  if (s.area) out.push("area");
+  if ((t.slots ?? []).some((slot) => slot.role === "error")) out.push("error-bars");
+  return out;
+}

@@ -1,0 +1,21 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "id": "loop-equal-aspect",
+  "version": "1.0.0",
+  "name": { "en": "Loop in true proportions", "ja": "ループを縦横等倍で" },
+  "description": {
+    "en": "Connects points in table row order, so back-and-forth sweeps and loops stay closed, with one unit equally long on both axes.",
+    "ja": "表の行の順に点をつなぐので、往復やループの形が崩れない。縦横の目盛りをそろえる。"
+  },
+  "slots": [
+    { "role": "x", "label": { "en": "X", "ja": "X" }, "match": ["x", "u", "real", "re"] },
+    { "role": "y", "label": { "en": "Y", "ja": "Y" }, "match": ["y", "v", "imag", "im"], "multiple": true }
+  ],
+  "config": {
+    "chartType": "line",
+    "equalAspect": true,
+    "showFrame": true
+  },
+  "seriesStyle": { "connect": "data", "lineWidth": "thin", "showSymbol": false }
+}

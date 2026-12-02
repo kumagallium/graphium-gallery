@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'"
+    />
+    <title>Graphium Gallery</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <h1 data-i18n="title">Graphium Gallery</h1>
+        <p class="lead" data-i18n="lead"></p>
+      </div>
+      <button type="button" id="lang" class="lang" aria-label="Language"></button>
+    </header>
+
+    <section class="howto" aria-labelledby="howto-title">
+      <h2 id="howto-title" data-i18n="howtoTitle"></h2>
+      <ol>
+        <li data-i18n="howto1"></li>
+        <li data-i18n="howto2"></li>
+        <li data-i18n="howto3"></li>
+      </ol>
+      <p class="note" data-i18n="howtoNote"></p>
+    </section>
+
+    <nav class="filters" id="filters" aria-label="Fields"></nav>
+    <main id="cards" class="cards" aria-live="polite"></main>
+
+    <footer class="foot">
+      <span data-i18n="footer"></span>
+      <a href="https://github.com/kumagallium/graphium-gallery">GitHub</a>
+      <a href="https://kumagallium.github.io/Graphium/">Graphium</a>
+    </footer>
+    <script src="app.js"></script>
+  </body>
+</html>

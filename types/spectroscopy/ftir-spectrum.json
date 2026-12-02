@@ -1,0 +1,24 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "id": "ftir-spectrum",
+  "version": "1.0.0",
+  "name": { "en": "FTIR spectrum", "ja": "FTIR スペクトル" },
+  "description": {
+    "en": "Infrared spectrum with the wavenumber axis running from high to low, as is customary.",
+    "ja": "赤外スペクトル。慣例どおり、波数の軸を大きい方から小さい方へ。"
+  },
+  "slots": [
+    { "role": "x", "label": { "en": "Wavenumber (cm⁻¹)", "ja": "波数（cm⁻¹）" }, "match": ["wavenumber", "cm-1", "cm^-1", "wn"] },
+    { "role": "y", "label": { "en": "Transmittance or absorbance", "ja": "透過率・吸光度" }, "match": ["transmittance", "absorbance", "%t", "abs"], "multiple": true }
+  ],
+  "config": {
+    "chartType": "line",
+    "xAxisName": "Wavenumber (cm^{-1})",
+    "yAxisName": "Transmittance (%)",
+    "xAxisKind": "value",
+    "showFrame": true,
+    "xAxisDetail": { "inverse": true }
+  },
+  "seriesStyle": { "lineWidth": "thin", "showSymbol": false }
+}

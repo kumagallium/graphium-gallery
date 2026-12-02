@@ -1,0 +1,22 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "id": "scatter-with-error-bars",
+  "version": "1.0.0",
+  "name": { "en": "Scatter with error bars", "ja": "誤差棒付きの散布図" },
+  "description": {
+    "en": "Points with symmetric error bars from an error column. Markers only, no connecting line.",
+    "ja": "誤差の列から ± の誤差棒を付けた点。線ではつながない。"
+  },
+  "slots": [
+    { "role": "x", "label": { "en": "X", "ja": "X" }, "match": ["x", "time", "temperature", "concentration"] },
+    { "role": "y", "label": { "en": "Value", "ja": "値" }, "match": ["y", "value", "mean", "average"], "multiple": true },
+    { "role": "error", "label": { "en": "Error (±)", "ja": "誤差（±）" }, "match": ["err", "error", "sd", "std", "stdev", "sem"] }
+  ],
+  "config": {
+    "chartType": "scatter",
+    "showFrame": true,
+    "showLegend": true
+  },
+  "seriesStyle": { "symbol": "circle", "symbolSize": "medium" }
+}
