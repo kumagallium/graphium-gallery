@@ -1,0 +1,60 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "two-y-axes",
+  "name": {
+    "en": "Two quantities on left and right Y axes",
+    "ja": "2 つの量を左右の Y 軸で"
+  },
+  "description": {
+    "en": "Two quantities with different units over the same X. The second series reads against the right axis.",
+    "ja": "単位の違う 2 つの量を同じ X に重ねる。2 本目の系列は右の軸で読む。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "Time",
+        "ja": "時間"
+      },
+      "match": [
+        "time",
+        "t",
+        "hour",
+        "min"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "Quantity",
+        "ja": "量"
+      },
+      "match": [
+        "temperature",
+        "pressure",
+        "value"
+      ],
+      "multiple": true
+    }
+  ],
+  "config": {
+    "chartType": "line",
+    "xAxisName": "Time (h)",
+    "yAxisName": "Temperature (°C)",
+    "yRightAxisName": "Pressure (hPa)",
+    "legendPosition": "top-right"
+  },
+  "seriesStyle": {
+    "showSymbol": false,
+    "lineWidth": "medium"
+  },
+  "perSeries": [
+    {},
+    {
+      "axis": "right",
+      "lineType": "dashed"
+    }
+  ]
+}

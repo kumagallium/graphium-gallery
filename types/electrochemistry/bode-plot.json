@@ -1,0 +1,67 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "bode-plot",
+  "name": {
+    "en": "Bode plot (magnitude and phase)",
+    "ja": "ボード線図（大きさと位相）"
+  },
+  "description": {
+    "en": "Impedance magnitude on a log left axis and phase on the right axis, against log frequency.",
+    "ja": "対数の周波数に対して、インピーダンスの大きさを左の対数軸、位相を右の軸に描く。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "Frequency (Hz)",
+        "ja": "周波数（Hz）"
+      },
+      "match": [
+        "frequency",
+        "freq",
+        "hz"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "|Z| / phase",
+        "ja": "|Z|・位相"
+      },
+      "match": [
+        "|z|",
+        "zmod",
+        "magnitude",
+        "phase"
+      ],
+      "multiple": true
+    }
+  ],
+  "config": {
+    "chartType": "line",
+    "xAxisName": "Frequency (Hz)",
+    "yAxisName": "|Z| (Ω)",
+    "yRightAxisName": "Phase (°)",
+    "xAxisDetail": {
+      "log": true
+    },
+    "yAxisDetail": {
+      "log": true
+    },
+    "legendPosition": "top-right"
+  },
+  "seriesStyle": {
+    "showSymbol": true,
+    "symbolSize": "small"
+  },
+  "perSeries": [
+    {},
+    {
+      "axis": "right",
+      "lineType": "dashed",
+      "symbol": "emptyCircle"
+    }
+  ]
+}

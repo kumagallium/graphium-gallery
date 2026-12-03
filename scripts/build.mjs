@@ -58,8 +58,9 @@ writeFileSync(
 cpSync(join(root, "site"), dist, { recursive: true });
 console.log(`built dist/ with ${types.length} type(s)`);
 
-/** その型を読める Graphium の版。枠の分割（panels）は v0.186.0 から */
+/** その型を読める Graphium の版。枠の分割（panels）は v0.186.0、積み上げと系列ごとの上書き（perSeries）は v0.187.0 から */
 function minAppVersionOf(t) {
+  if (t.perSeries || t.seriesStyle?.stacked) return "0.187.0";
   return t.config?.panels ? "0.186.0" : MIN_APP_VERSION;
 }
 
@@ -78,5 +79,9 @@ function featuresOf(t) {
   if (s.step) out.push("step");
   if (s.area) out.push("area");
   if ((t.slots ?? []).some((slot) => slot.role === "error")) out.push("error-bars");
+  if (s.stacked) out.push("stacked");
+  const per = t.perSeries ?? [];
+  if (per.some((p) => p.axis === "right")) out.push("two-y-axes");
+  if (per.some((p) => p.type && p.type !== (s.type ?? c.chartType))) out.push("mixed-kinds");
   return out;
 }

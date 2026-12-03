@@ -1,0 +1,53 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "stacked-bars",
+  "name": {
+    "en": "Stacked bars",
+    "ja": "積み上げ棒グラフ"
+  },
+  "description": {
+    "en": "Parts of a whole stacked in one bar per group, so the total and each part read at once.",
+    "ja": "グループごとに内訳を 1 本の棒に積む。合計と内訳を一度に読める。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "Group",
+        "ja": "グループ"
+      },
+      "match": [
+        "group",
+        "category",
+        "name",
+        "month"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "Amount",
+        "ja": "量"
+      },
+      "match": [
+        "amount",
+        "count",
+        "value",
+        "part"
+      ],
+      "multiple": true
+    }
+  ],
+  "config": {
+    "chartType": "bar",
+    "yAxisName": "Amount",
+    "yMin": "0",
+    "legendPosition": "top-right"
+  },
+  "seriesStyle": {
+    "stacked": true,
+    "barWidth": "medium"
+  }
+}

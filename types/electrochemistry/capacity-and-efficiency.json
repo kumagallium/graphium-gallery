@@ -1,0 +1,59 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "capacity-and-efficiency",
+  "name": {
+    "en": "Capacity and Coulombic efficiency by cycle",
+    "ja": "サイクルごとの容量とクーロン効率"
+  },
+  "description": {
+    "en": "Discharge capacity on the left axis and Coulombic efficiency on the right, against cycle number.",
+    "ja": "サイクル数に対して、放電容量を左の軸、クーロン効率を右の軸に描く。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "Cycle number",
+        "ja": "サイクル数"
+      },
+      "match": [
+        "cycle",
+        "n"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "Capacity / efficiency",
+        "ja": "容量・効率"
+      },
+      "match": [
+        "capacity",
+        "efficiency",
+        "ce"
+      ],
+      "multiple": true
+    }
+  ],
+  "config": {
+    "chartType": "scatter",
+    "xAxisName": "Cycle number",
+    "yAxisName": "Capacity (mAh g^{-1})",
+    "yRightAxisName": "Coulombic efficiency (%)",
+    "yRightMin": "80",
+    "yRightMax": "100",
+    "legendPosition": "inside-bottom-right"
+  },
+  "seriesStyle": {
+    "symbolSize": "small"
+  },
+  "perSeries": [
+    {},
+    {
+      "axis": "right",
+      "symbol": "emptyCircle"
+    }
+  ]
+}

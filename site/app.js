@@ -46,12 +46,14 @@ const FEATURE_LABELS = {
     "reversed-axis": "Reversed axis", "log-axis": "Log axis", "equal-aspect": "Equal aspect",
     "row-order": "Row order", step: "Step", area: "Filled", "error-bars": "Error bars",
     offset: "Offset rows", panels: "Panels",
+    stacked: "Stacked", "two-y-axes": "Two Y axes", "mixed-kinds": "Bars + line",
   },
   ja: {
     "chart:line": "折れ線", "chart:scatter": "散布図", "chart:bar": "縦棒", "chart:histogram": "分布",
     "reversed-axis": "逆向きの軸", "log-axis": "対数の軸", "equal-aspect": "縦横等倍",
     "row-order": "行の順につなぐ", step: "階段状", area: "塗り", "error-bars": "誤差棒",
     offset: "ずらして重ねる", panels: "枠の分割",
+    stacked: "積み上げ", "two-y-axes": "左右の Y 軸", "mixed-kinds": "棒と線",
   },
 };
 

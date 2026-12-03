@@ -1,0 +1,62 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "bars-with-line",
+  "name": {
+    "en": "Bars with a line on a second axis",
+    "ja": "棒グラフに線を重ねる（右の軸）"
+  },
+  "description": {
+    "en": "Totals as bars and a rate or average as a line on the right axis, like monthly rainfall and temperature.",
+    "ja": "合計を棒、率や平均を右の軸の線で重ねる。月ごとの降水量と気温のような図。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "Category",
+        "ja": "区分"
+      },
+      "match": [
+        "month",
+        "category",
+        "group"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "Values",
+        "ja": "値"
+      },
+      "match": [
+        "rain",
+        "precip",
+        "amount",
+        "temp",
+        "rate"
+      ],
+      "multiple": true
+    }
+  ],
+  "config": {
+    "chartType": "bar",
+    "yAxisName": "Precipitation (mm)",
+    "yRightAxisName": "Temperature (°C)",
+    "yMin": "0",
+    "legendPosition": "top-left"
+  },
+  "seriesStyle": {
+    "barWidth": "medium"
+  },
+  "perSeries": [
+    {},
+    {
+      "type": "line",
+      "axis": "right",
+      "symbol": "circle",
+      "lineWidth": "thick"
+    }
+  ]
+}
