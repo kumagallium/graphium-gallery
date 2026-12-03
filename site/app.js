@@ -9,7 +9,8 @@ const TEXT = {
     howto1: "Download the type's JSON below.",
     howto2: "In Graphium, open a chart's settings. In the Figure type row, choose More → Import from JSON.",
     howto3: "Pick the type and press Apply.",
-    howtoNote: "Applying copies the settings into your chart. Your series, names and colors stay; the chart looks the same to people who don't have the type. Needs Graphium v0.184.0 or later.",
+    howtoNote: "Applying copies the settings into your chart. Your series, names and colors stay; the chart looks the same to people who don't have the type. Each card shows the Graphium version it needs.",
+    needs: "Graphium {v}+",
     all: "All",
     download: "Download JSON",
     view: "View JSON",
@@ -26,7 +27,8 @@ const TEXT = {
     howto1: "下の型の JSON をダウンロードします。",
     howto2: "Graphium でチャートの設定を開き、図の型の行の「その他」→「JSON から読み込む」を選びます。",
     howto3: "型を選んで「当てる」を押します。",
-    howtoNote: "当てると、設定がチャートに写ります。系列・名前・色はそのままで、型を持っていない人にも同じ図に見えます。Graphium v0.184.0 以降で使えます。",
+    howtoNote: "当てると、設定がチャートに写ります。系列・名前・色はそのままで、型を持っていない人にも同じ図に見えます。使える Graphium の版は、カードごとに書いてあります。",
+    needs: "Graphium {v} 以降",
     all: "すべて",
     download: "JSON をダウンロード",
     view: "JSON を見る",
@@ -43,11 +45,13 @@ const FEATURE_LABELS = {
     "chart:line": "Line", "chart:scatter": "Scatter", "chart:bar": "Bar", "chart:histogram": "Histogram",
     "reversed-axis": "Reversed axis", "log-axis": "Log axis", "equal-aspect": "Equal aspect",
     "row-order": "Row order", step: "Step", area: "Filled", "error-bars": "Error bars",
+    offset: "Offset rows", panels: "Panels",
   },
   ja: {
     "chart:line": "折れ線", "chart:scatter": "散布図", "chart:bar": "縦棒", "chart:histogram": "分布",
     "reversed-axis": "逆向きの軸", "log-axis": "対数の軸", "equal-aspect": "縦横等倍",
     "row-order": "行の順につなぐ", step: "階段状", area: "塗り", "error-bars": "誤差棒",
+    offset: "ずらして重ねる", panels: "枠の分割",
   },
 };
 
@@ -151,7 +155,8 @@ function renderCards() {
     dl.download = `${type.id}.chart-type.json`;
     const view = el("a", "button", t("view"));
     view.href = type.path;
-    actions.append(dl, view, el("span", "meta", `${type.id} · ${t("version")}${type.version}`));
+    // 型ごとに、読める Graphium の版を出す（枠の分割は新しい版から）
+    actions.append(dl, view, el("span", "meta", t("needs").replace("{v}", type.minAppVersion ?? "0.184.0")));
     body.append(actions);
     main.append(card);
   }

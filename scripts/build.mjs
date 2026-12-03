@@ -35,7 +35,7 @@ for (const field of folders) {
       id: t.id,
       version: t.version,
       formatVersion: t.formatVersion,
-      minAppVersion: MIN_APP_VERSION,
+      minAppVersion: minAppVersionOf(t),
       field,
       name: t.name,
       description: t.description ?? null,
@@ -58,6 +58,11 @@ writeFileSync(
 cpSync(join(root, "site"), dist, { recursive: true });
 console.log(`built dist/ with ${types.length} type(s)`);
 
+/** その型を読める Graphium の版。枠の分割（panels）は v0.186.0 から */
+function minAppVersionOf(t) {
+  return t.config?.panels ? "0.186.0" : MIN_APP_VERSION;
+}
+
 /** ページの札に出す、型が使っている表現（値の意味は site/app.js の FEATURE_LABELS） */
 function featuresOf(t) {
   const c = t.config ?? {};
@@ -67,6 +72,8 @@ function featuresOf(t) {
   if (c.xAxisDetail?.inverse || c.yAxisDetail?.inverse) out.push("reversed-axis");
   if (c.xAxisDetail?.log || c.yAxisDetail?.log) out.push("log-axis");
   if (c.equalAspect) out.push("equal-aspect");
+  if (c.stack?.enabled) out.push("offset");
+  if (c.panels && (c.panels.rows ?? 1) * (c.panels.cols ?? 1) > 1) out.push("panels");
   if (s.connect === "data") out.push("row-order");
   if (s.step) out.push("step");
   if (s.area) out.push("area");
