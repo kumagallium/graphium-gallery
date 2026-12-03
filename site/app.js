@@ -109,6 +109,16 @@ function renderCards() {
   }
   for (const type of list) {
     const card = el("article", "card");
+    if (type.preview) {
+      // 見本の図。Graphium の描画で作った SVG を画像として読む（img なので中のスクリプトは動かない）
+      const figure = el("div", "preview");
+      const img = document.createElement("img");
+      img.src = type.preview;
+      img.alt = pick(type.name);
+      img.loading = "lazy";
+      figure.append(img);
+      card.append(figure);
+    }
     const head = el("div", "card-head");
     head.append(el("h3", "", pick(type.name)), el("span", "field", pick(index.fields[type.field])));
     card.append(head);

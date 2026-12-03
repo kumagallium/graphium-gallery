@@ -24,7 +24,8 @@ A type can never point at data, captions or other notes, and Graphium re-validat
 
 1. Make the chart look the way you want in Graphium, then **More → Save current settings as a type** and **Export type as JSON**.
 2. Put the file at `types/<field>/<id>.json` (the file name must match the type's `id`). Use an existing field from [`fields.json`](fields.json), or add one there.
-3. Open a pull request. CI checks the type against Graphium's latest release and fails if Graphium would ignore or reject any part of it.
+3. Add sample data at `samples/<id>.csv` (synthetic data only, a header row and a few hundred rows at most). The preview applies the type to it the way Graphium does: a series from the first two columns, then the type's column hints.
+4. Open a pull request. CI checks the type against Graphium's latest release, fails if Graphium would ignore or reject any part of it, and draws the preview with Graphium's own chart code.
 
 Exported types carry the column names of your table as hints. Before sharing, replace any names you would rather not publish.
 
@@ -35,7 +36,9 @@ Exported types carry the column names of your table as hints. Before sharing, re
 | `types/<field>/` | Figure types (CC0 1.0) |
 | `fields.json` | Field names shown on the gallery page |
 | `scripts/validate.mts` | Validates every type with Graphium's own parser |
+| `samples/` | Synthetic sample data, one CSV per type, for the previews |
 | `scripts/build.mjs` | Builds `dist/`: `index.json`, `types/<id>.json` and the page |
+| `scripts/render-previews.mts` | Draws `dist/previews/<id>.svg` with Graphium's chart code |
 | `site/` | The gallery page |
 
 `index.json` (`format: "graphium-gallery-index"`, `formatVersion: 1`) is the contract with Graphium: fields may be added freely; removing or changing one bumps `formatVersion`.
@@ -44,8 +47,10 @@ Exported types carry the column names of your table as hints. Before sharing, re
 
 ```bash
 git clone --depth 1 https://github.com/kumagallium/Graphium graphium
-npx tsx scripts/validate.mts graphium
+(cd graphium && pnpm install --frozen-lockfile)
+graphium/node_modules/.bin/tsx --tsconfig graphium/tsconfig.json scripts/validate.mts graphium
 node scripts/build.mjs
+graphium/node_modules/.bin/tsx --tsconfig graphium/tsconfig.json scripts/render-previews.mts graphium
 ```
 
 ## License

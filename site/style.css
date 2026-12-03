@@ -59,7 +59,8 @@ h3 { font-size: 16px; font-weight: 600; margin: 0; }
 .note { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .chip.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 20px; }
+@media (max-width: 480px) { .cards { grid-template-columns: 1fr; } }
 .card {
   display: flex;
   flex-direction: column;
@@ -69,6 +70,14 @@ h3 { font-size: 16px; font-weight: 600; margin: 0; }
   border: 1px solid var(--line);
   border-radius: 12px;
 }
+.preview {
+  margin: -16px -16px 4px;
+  padding: 12px 8px 4px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+  border-radius: 12px 12px 0 0;
+}
+.preview img { display: block; width: 100%; height: auto; }
 .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .field { font-size: 12px; color: var(--muted); white-space: nowrap; }
 .desc { margin: 0; color: var(--muted); font-size: 14px; }

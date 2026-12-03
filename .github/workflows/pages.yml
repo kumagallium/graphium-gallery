@@ -30,24 +30,36 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: echo "tag=$(gh release view --repo kumagallium/Graphium --json tagName --jq .tagName)" >> "$GITHUB_OUTPUT"
 
-      - name: Check out Graphium's chart code
+      - name: Check out Graphium
         uses: actions/checkout@v4
         with:
           repository: kumagallium/Graphium
           ref: ${{ steps.graphium.outputs.tag }}
           path: graphium
-          sparse-checkout: src/blocks/chart
           persist-credentials: false
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+          run_install: false
 
       - uses: actions/setup-node@v4
         with:
           node-version: 22
 
+      # 見本の図は Graphium の描画コードで作るので、Graphium の依存を入れる
+      - name: Install Graphium's dependencies
+        working-directory: graphium
+        run: pnpm install --frozen-lockfile
+
       - name: Validate types against Graphium ${{ steps.graphium.outputs.tag }}
-        run: npx --yes tsx@4.23.15 scripts/validate.mts graphium
+        run: graphium/node_modules/.bin/tsx --tsconfig graphium/tsconfig.json scripts/validate.mts graphium
 
       - name: Build
         run: node scripts/build.mjs
+
+      - name: Render previews with Graphium's chart code
+        run: graphium/node_modules/.bin/tsx --tsconfig graphium/tsconfig.json scripts/render-previews.mts graphium
 
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'

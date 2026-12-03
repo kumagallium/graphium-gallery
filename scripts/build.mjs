@@ -37,6 +37,8 @@ for (const field of readdirSync(join(root, "types")).sort()) {
       name: t.name,
       description: t.description ?? null,
       path: `types/${t.id}.json`,
+      // 見本の図は render-previews.mts が Graphium の描画で作る（見本のデータは samples/<id>.csv）
+      preview: `previews/${t.id}.svg`,
       features: featuresOf(t),
     });
   }
