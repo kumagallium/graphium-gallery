@@ -27,6 +27,11 @@ const root = resolve(import.meta.dirname, "..");
 const out = join(root, "dist", "previews");
 mkdirSync(out, { recursive: true });
 
+/** 列名の比べ方（Graphium の手がかりの照合と同じく、大文字小文字・空白・記号を無視する） */
+function norm(s: string): string {
+  return s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+}
+
 /** 見本の図の大きさ（カードの幅に合わせる。高さは Graphium が縦横比から決める） */
 const WIDTH = 560;
 
@@ -51,9 +56,15 @@ for (const field of readdirSync(join(root, "types"))) {
     const headers = lines[0].split(",");
     const table = { headers, rows: lines.slice(1).map((l) => l.split(",")) };
 
+    // 1 列目が X、残りの列はそれぞれ系列にする（誤差の列の手がかりに合う列は、系列にせず型に割り当てさせる）。
+    // 複数の系列を重ねる・段に積む型の見本も、利用者が系列を足した図と同じになる
+    const errorHints = (type.slots ?? [])
+      .filter((s: any) => s.role === "error")
+      .flatMap((s: any) => s.match.map(norm));
+    const yColumns = headers.slice(1).filter((h) => !errorHints.some((m: string) => m && norm(h).includes(m)));
     const start = {
       ...DEFAULT_CHART_CONFIG,
-      series: [{ sourceBlockId: "sample", xColumn: headers[0], yColumn: headers[1] }],
+      series: yColumns.map((y) => ({ sourceBlockId: "sample", xColumn: headers[0], yColumn: y, label: y })),
     };
     const config = applyChartType(start, type, new Map([["sample", headers]]), "en");
     const specs = config.series.map((s: any) => ({

@@ -1,0 +1,53 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "charge-discharge",
+  "name": {
+    "en": "Charge–discharge curves",
+    "ja": "充放電曲線"
+  },
+  "description": {
+    "en": "Voltage against capacity for several cycles, each drawn in measured order.",
+    "ja": "容量に対する電圧を、サイクルごとに測った順で描く。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "Capacity (mAh/g)",
+        "ja": "容量（mAh/g）"
+      },
+      "match": [
+        "capacity",
+        "mah"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "Voltage (V)",
+        "ja": "電圧（V）"
+      },
+      "match": [
+        "voltage",
+        "cycle",
+        "v"
+      ],
+      "multiple": true
+    }
+  ],
+  "config": {
+    "chartType": "line",
+    "xAxisName": "Capacity (mAh g^{-1})",
+    "yAxisName": "Voltage (V)",
+    "xAxisKind": "value",
+    "showFrame": true,
+    "legendPosition": "top-right"
+  },
+  "seriesStyle": {
+    "connect": "data",
+    "lineWidth": "medium",
+    "showSymbol": false
+  }
+}

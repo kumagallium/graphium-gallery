@@ -1,0 +1,53 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "uv-vis-overlay",
+  "name": {
+    "en": "UV-Vis absorbance, overlaid",
+    "ja": "紫外可視吸収を重ねる"
+  },
+  "description": {
+    "en": "Several absorbance spectra on one axis, legend at the top right.",
+    "ja": "複数の吸収スペクトルを 1 つの軸に重ね、凡例を右上に置く。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "Wavelength (nm)",
+        "ja": "波長（nm）"
+      },
+      "match": [
+        "wavelength",
+        "nm",
+        "lambda"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "Absorbance",
+        "ja": "吸光度"
+      },
+      "match": [
+        "absorbance",
+        "abs",
+        "od"
+      ],
+      "multiple": true
+    }
+  ],
+  "config": {
+    "chartType": "line",
+    "xAxisName": "Wavelength (nm)",
+    "yAxisName": "Absorbance",
+    "xAxisKind": "value",
+    "showFrame": true,
+    "legendPosition": "top-right"
+  },
+  "seriesStyle": {
+    "lineWidth": "medium",
+    "showSymbol": false
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "series-with-markers",
+  "name": {
+    "en": "Lines with markers",
+    "ja": "マーカー付きの折れ線"
+  },
+  "description": {
+    "en": "Several series as lines with markers, legend inside the frame.",
+    "ja": "複数の系列をマーカー付きの線で。凡例は枠の中。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "X",
+        "ja": "X"
+      },
+      "match": [
+        "x",
+        "time",
+        "temperature",
+        "step"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "Value",
+        "ja": "値"
+      },
+      "match": [
+        "value",
+        "run",
+        "series"
+      ],
+      "multiple": true
+    }
+  ],
+  "config": {
+    "chartType": "line",
+    "showFrame": true,
+    "legendPosition": "inside-top-left"
+  },
+  "seriesStyle": {
+    "lineWidth": "medium",
+    "showSymbol": true,
+    "symbolSize": "medium"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "xrd-offset-stack",
+  "name": {
+    "en": "XRD patterns stacked in one frame",
+    "ja": "XRD パターンを 1 つの枠に積む"
+  },
+  "description": {
+    "en": "Measured pattern and references, each normalized and lifted into its own row, named on the plot. One x axis for all.",
+    "ja": "測定と参照のパターンを、それぞれ規格化して段に積み、図の中に名前を書く。横軸は 1 本。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "2θ (deg)",
+        "ja": "2θ（度）"
+      },
+      "match": [
+        "2theta",
+        "2θ",
+        "two theta",
+        "angle"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "Intensity",
+        "ja": "強度"
+      },
+      "match": [
+        "intensity",
+        "counts",
+        "sample",
+        "ref"
+      ],
+      "multiple": true
+    }
+  ],
+  "config": {
+    "chartType": "line",
+    "xAxisName": "2\\it{θ} (deg)",
+    "yAxisName": "Intensity (a.u.)",
+    "xAxisKind": "value",
+    "showFrame": true,
+    "showLegend": false,
+    "aspect": "standard",
+    "stack": {
+      "enabled": true,
+      "normalize": "max",
+      "gap": 1.15,
+      "order": "first-bottom",
+      "labels": "inline",
+      "labelPosition": "top-right"
+    }
+  },
+  "seriesStyle": {
+    "lineWidth": "thin",
+    "showSymbol": false
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "dose-response",
+  "name": {
+    "en": "Dose–response",
+    "ja": "用量反応曲線"
+  },
+  "description": {
+    "en": "Response against concentration on a log axis, mean with error bars.",
+    "ja": "濃度（対数軸）に対する反応。平均と誤差棒。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "Concentration",
+        "ja": "濃度"
+      },
+      "match": [
+        "concentration",
+        "conc",
+        "dose",
+        "um",
+        "nm"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "Response (%)",
+        "ja": "反応（%）"
+      },
+      "match": [
+        "response",
+        "mean",
+        "activity",
+        "inhibition"
+      ],
+      "multiple": true
+    },
+    {
+      "role": "error",
+      "label": {
+        "en": "Error (±)",
+        "ja": "誤差（±）"
+      },
+      "match": [
+        "sd",
+        "sem",
+        "error",
+        "err"
+      ]
+    }
+  ],
+  "config": {
+    "chartType": "line",
+    "xAxisName": "Concentration (µM)",
+    "yAxisName": "Response (%)",
+    "xAxisKind": "value",
+    "showFrame": true,
+    "showLegend": false,
+    "xAxisDetail": {
+      "log": true
+    }
+  },
+  "seriesStyle": {
+    "lineWidth": "thin",
+    "showSymbol": true,
+    "symbol": "circle",
+    "symbolSize": "medium"
+  }
+}

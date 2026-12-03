@@ -1,0 +1,55 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "filled-area",
+  "name": {
+    "en": "Filled area under a line",
+    "ja": "線の下を塗る"
+  },
+  "description": {
+    "en": "A line with the area below it filled, for totals or amounts over time.",
+    "ja": "線の下を塗る。量や合計の移り変わりに。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "Time",
+        "ja": "時刻"
+      },
+      "match": [
+        "time",
+        "date",
+        "day"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "Amount",
+        "ja": "量"
+      },
+      "match": [
+        "amount",
+        "value",
+        "total",
+        "volume"
+      ],
+      "multiple": true
+    }
+  ],
+  "config": {
+    "chartType": "line",
+    "showFrame": false,
+    "showLegend": false,
+    "yAxisDetail": {
+      "showGrid": true
+    }
+  },
+  "seriesStyle": {
+    "area": true,
+    "lineWidth": "medium",
+    "showSymbol": false
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "raman-spectrum",
+  "name": {
+    "en": "Raman spectrum",
+    "ja": "ラマンスペクトル"
+  },
+  "description": {
+    "en": "Raman shift on the x axis, thin line without markers.",
+    "ja": "横軸はラマンシフト。マーカーなしの細い線。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "Raman shift (cm⁻¹)",
+        "ja": "ラマンシフト（cm⁻¹）"
+      },
+      "match": [
+        "raman shift",
+        "shift",
+        "cm-1",
+        "wavenumber"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "Intensity",
+        "ja": "強度"
+      },
+      "match": [
+        "intensity",
+        "counts"
+      ],
+      "multiple": true
+    }
+  ],
+  "config": {
+    "chartType": "line",
+    "xAxisName": "Raman shift (cm^{-1})",
+    "yAxisName": "Intensity (a.u.)",
+    "xAxisKind": "value",
+    "showFrame": true
+  },
+  "seriesStyle": {
+    "lineWidth": "thin",
+    "showSymbol": false
+  }
+}

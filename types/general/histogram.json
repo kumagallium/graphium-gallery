@@ -1,0 +1,48 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "histogram",
+  "name": {
+    "en": "Histogram",
+    "ja": "ヒストグラム"
+  },
+  "description": {
+    "en": "Distribution of one column's values in automatic bins.",
+    "ja": "1 つの列の値の分布を、自動の区切りで数える。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "(unused)",
+        "ja": "（使わない）"
+      },
+      "match": [
+        "id",
+        "index",
+        "n"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "Value",
+        "ja": "値"
+      },
+      "match": [
+        "value",
+        "size",
+        "length",
+        "weight"
+      ],
+      "multiple": true
+    }
+  ],
+  "config": {
+    "chartType": "histogram",
+    "showFrame": true,
+    "showLegend": false
+  },
+  "seriesStyle": {}
+}

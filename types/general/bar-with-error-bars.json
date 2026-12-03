@@ -1,0 +1,64 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "bar-with-error-bars",
+  "name": {
+    "en": "Bars with error bars",
+    "ja": "誤差棒付きの棒グラフ"
+  },
+  "description": {
+    "en": "One bar per group with a symmetric error bar.",
+    "ja": "グループごとの棒に ± の誤差棒を付ける。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "Group",
+        "ja": "グループ"
+      },
+      "match": [
+        "group",
+        "condition",
+        "sample",
+        "category"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "Value",
+        "ja": "値"
+      },
+      "match": [
+        "value",
+        "mean",
+        "average"
+      ],
+      "multiple": true
+    },
+    {
+      "role": "error",
+      "label": {
+        "en": "Error (±)",
+        "ja": "誤差（±）"
+      },
+      "match": [
+        "sd",
+        "sem",
+        "error",
+        "err"
+      ]
+    }
+  ],
+  "config": {
+    "chartType": "bar",
+    "xAxisKind": "category",
+    "showFrame": true,
+    "showLegend": false
+  },
+  "seriesStyle": {
+    "barWidth": "medium"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "nmr-spectrum",
+  "name": {
+    "en": "NMR spectrum",
+    "ja": "NMR スペクトル"
+  },
+  "description": {
+    "en": "Chemical shift in ppm from high to low on a wide frame, without the y axis ticks.",
+    "ja": "化学シフト（ppm）を大きい方から小さい方へ。横長の枠で、縦軸の目盛りは出さない。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "Chemical shift (ppm)",
+        "ja": "化学シフト（ppm）"
+      },
+      "match": [
+        "ppm",
+        "shift",
+        "chemical shift",
+        "delta"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "Intensity",
+        "ja": "強度"
+      },
+      "match": [
+        "intensity",
+        "signal"
+      ],
+      "multiple": true
+    }
+  ],
+  "config": {
+    "chartType": "line",
+    "xAxisName": "\\it{δ} (ppm)",
+    "yAxisName": "",
+    "xAxisKind": "value",
+    "aspect": "wide",
+    "showFrame": false,
+    "showLegend": false,
+    "xAxisDetail": {
+      "inverse": true
+    },
+    "yAxisDetail": {
+      "show": false
+    }
+  },
+  "seriesStyle": {
+    "lineWidth": "thin",
+    "showSymbol": false
+  }
+}

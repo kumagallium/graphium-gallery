@@ -1,0 +1,55 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "cyclic-voltammogram",
+  "name": {
+    "en": "Cyclic voltammogram",
+    "ja": "サイクリックボルタモグラム"
+  },
+  "description": {
+    "en": "Current against potential, connected in the order measured so the forward and reverse sweeps form a loop.",
+    "ja": "電位に対する電流。測った順につなぐので、往きと帰りの掃引が輪になる。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "Potential (V)",
+        "ja": "電位（V）"
+      },
+      "match": [
+        "potential",
+        "voltage",
+        "e",
+        "v"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "Current",
+        "ja": "電流"
+      },
+      "match": [
+        "current",
+        "i",
+        "ma",
+        "ua"
+      ],
+      "multiple": true
+    }
+  ],
+  "config": {
+    "chartType": "line",
+    "xAxisName": "\\it{E} (V)",
+    "yAxisName": "\\it{I} (mA)",
+    "xAxisKind": "value",
+    "showFrame": true
+  },
+  "seriesStyle": {
+    "connect": "data",
+    "lineWidth": "medium",
+    "showSymbol": false
+  }
+}

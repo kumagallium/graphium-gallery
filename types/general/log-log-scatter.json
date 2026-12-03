@@ -1,0 +1,60 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "log-log-scatter",
+  "name": {
+    "en": "Scatter on log–log axes",
+    "ja": "両対数の散布図"
+  },
+  "description": {
+    "en": "Both axes logarithmic, so power laws become straight lines.",
+    "ja": "両軸を対数に。べき乗の関係が直線に見える。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "X",
+        "ja": "X"
+      },
+      "match": [
+        "x",
+        "size",
+        "mass",
+        "length"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "Y",
+        "ja": "Y"
+      },
+      "match": [
+        "y",
+        "rate",
+        "value",
+        "frequency"
+      ],
+      "multiple": true
+    }
+  ],
+  "config": {
+    "chartType": "scatter",
+    "showFrame": true,
+    "showLegend": false,
+    "xAxisDetail": {
+      "log": true,
+      "showGrid": true
+    },
+    "yAxisDetail": {
+      "log": true,
+      "showGrid": true
+    }
+  },
+  "seriesStyle": {
+    "symbol": "emptyCircle",
+    "symbolSize": "small"
+  }
+}

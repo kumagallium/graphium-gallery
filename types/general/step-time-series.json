@@ -1,0 +1,53 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "step-time-series",
+  "name": {
+    "en": "Step line over time",
+    "ja": "階段状の時系列"
+  },
+  "description": {
+    "en": "Values that hold until the next reading, drawn as steps.",
+    "ja": "次の記録まで値が続くものを、階段状に描く。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "Time",
+        "ja": "時刻"
+      },
+      "match": [
+        "time",
+        "date",
+        "hour",
+        "min"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "Value",
+        "ja": "値"
+      },
+      "match": [
+        "value",
+        "setpoint",
+        "level",
+        "count"
+      ],
+      "multiple": true
+    }
+  ],
+  "config": {
+    "chartType": "line",
+    "showFrame": true,
+    "showLegend": false
+  },
+  "seriesStyle": {
+    "step": true,
+    "lineWidth": "medium",
+    "showSymbol": false
+  }
+}

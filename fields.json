@@ -1,5 +1,7 @@
 {
   "general": { "en": "General", "ja": "汎用" },
   "materials": { "en": "Materials", "ja": "材料" },
-  "spectroscopy": { "en": "Spectroscopy", "ja": "分光" }
+  "spectroscopy": { "en": "Spectroscopy", "ja": "分光" },
+  "electrochemistry": { "en": "Electrochemistry", "ja": "電気化学" },
+  "life-science": { "en": "Life science", "ja": "生命科学" }
 }

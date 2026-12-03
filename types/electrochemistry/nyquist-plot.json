@@ -1,0 +1,59 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "nyquist-plot",
+  "name": {
+    "en": "Nyquist plot",
+    "ja": "ナイキスト線図"
+  },
+  "description": {
+    "en": "Imaginary against real impedance with equal axis scales, so semicircles stay round. Points joined in measured order.",
+    "ja": "インピーダンスの実部と虚部。縦横の目盛りをそろえるので、半円が丸く見える。点は測った順につなぐ。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "Z′ (Ω)",
+        "ja": "Z′（Ω）"
+      },
+      "match": [
+        "z'",
+        "zre",
+        "real",
+        "z_re"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "−Z″ (Ω)",
+        "ja": "−Z″（Ω）"
+      },
+      "match": [
+        "-z''",
+        "zim",
+        "imag",
+        "z_im"
+      ],
+      "multiple": true
+    }
+  ],
+  "config": {
+    "chartType": "line",
+    "xAxisName": "\\it{Z}′ (Ω)",
+    "yAxisName": "−\\it{Z}″ (Ω)",
+    "xAxisKind": "value",
+    "showFrame": true,
+    "equalAspect": true,
+    "aspect": "golden"
+  },
+  "seriesStyle": {
+    "connect": "data",
+    "lineWidth": "thin",
+    "showSymbol": true,
+    "symbol": "circle",
+    "symbolSize": "small"
+  }
+}

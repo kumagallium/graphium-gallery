@@ -1,0 +1,58 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "growth-curve-log",
+  "name": {
+    "en": "Growth curve on a log axis",
+    "ja": "増殖曲線（対数軸）"
+  },
+  "description": {
+    "en": "Several cultures over time on a log y axis, with markers.",
+    "ja": "複数の培養を時間ごとに。縦軸は対数で、マーカー付き。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "Time (h)",
+        "ja": "時間（h）"
+      },
+      "match": [
+        "time",
+        "hour",
+        "h"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "OD600",
+        "ja": "OD600"
+      },
+      "match": [
+        "od",
+        "od600",
+        "density",
+        "culture"
+      ],
+      "multiple": true
+    }
+  ],
+  "config": {
+    "chartType": "line",
+    "xAxisName": "Time (h)",
+    "yAxisName": "OD_{600}",
+    "xAxisKind": "value",
+    "showFrame": true,
+    "legendPosition": "inside-top-left",
+    "yAxisDetail": {
+      "log": true
+    }
+  },
+  "seriesStyle": {
+    "lineWidth": "medium",
+    "showSymbol": true,
+    "symbolSize": "small"
+  }
+}

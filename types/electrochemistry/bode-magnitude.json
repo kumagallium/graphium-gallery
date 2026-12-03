@@ -1,0 +1,63 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "bode-magnitude",
+  "name": {
+    "en": "Bode plot (magnitude)",
+    "ja": "ボード線図（大きさ）"
+  },
+  "description": {
+    "en": "Impedance magnitude against frequency, both on log axes.",
+    "ja": "周波数に対するインピーダンスの大きさ。両軸とも対数。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "Frequency (Hz)",
+        "ja": "周波数（Hz）"
+      },
+      "match": [
+        "frequency",
+        "freq",
+        "hz"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "|Z| (Ω)",
+        "ja": "|Z|（Ω）"
+      },
+      "match": [
+        "|z|",
+        "zmod",
+        "magnitude",
+        "impedance"
+      ],
+      "multiple": true
+    }
+  ],
+  "config": {
+    "chartType": "line",
+    "xAxisName": "Frequency (Hz)",
+    "yAxisName": "|\\it{Z}| (Ω)",
+    "xAxisKind": "value",
+    "showFrame": true,
+    "xAxisDetail": {
+      "log": true,
+      "showGrid": true
+    },
+    "yAxisDetail": {
+      "log": true,
+      "showGrid": true
+    }
+  },
+  "seriesStyle": {
+    "lineWidth": "medium",
+    "showSymbol": true,
+    "symbol": "circle",
+    "symbolSize": "small"
+  }
+}

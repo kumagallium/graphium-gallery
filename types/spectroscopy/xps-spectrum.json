@@ -1,0 +1,56 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "xps-spectrum",
+  "name": {
+    "en": "XPS spectrum",
+    "ja": "XPS スペクトル"
+  },
+  "description": {
+    "en": "Photoelectron spectrum with binding energy running from high to low, as is customary.",
+    "ja": "光電子スペクトル。慣例どおり、結合エネルギーを大きい方から小さい方へ。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "Binding energy (eV)",
+        "ja": "結合エネルギー（eV）"
+      },
+      "match": [
+        "binding energy",
+        "be",
+        "energy",
+        "ev"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "Intensity",
+        "ja": "強度"
+      },
+      "match": [
+        "intensity",
+        "counts",
+        "cps"
+      ],
+      "multiple": true
+    }
+  ],
+  "config": {
+    "chartType": "line",
+    "xAxisName": "Binding energy (eV)",
+    "yAxisName": "Intensity (a.u.)",
+    "xAxisKind": "value",
+    "showFrame": true,
+    "xAxisDetail": {
+      "inverse": true
+    }
+  },
+  "seriesStyle": {
+    "lineWidth": "thin",
+    "showSymbol": false
+  }
+}
