@@ -58,8 +58,14 @@ writeFileSync(
 cpSync(join(root, "site"), dist, { recursive: true });
 console.log(`built dist/ with ${types.length} type(s)`);
 
-/** その型を読める Graphium の版。枠の分割（panels）は v0.186.0、積み上げと系列ごとの上書き（perSeries）は v0.187.0 から */
+/** 棒の幅「線」（細い縦線）を使っているか */
+function usesLineBars(t) {
+  return [t.seriesStyle ?? {}, ...(t.perSeries ?? [])].some((s) => s.barWidth === "line");
+}
+
+/** その型を読める Graphium の版。枠の分割（panels）は v0.186.0、積み上げと系列ごとの上書き（perSeries）は v0.187.0、棒の幅「線」は v0.189.0 から */
 function minAppVersionOf(t) {
+  if (usesLineBars(t)) return "0.189.0";
   if (t.perSeries || t.seriesStyle?.stacked) return "0.187.0";
   return t.config?.panels ? "0.186.0" : MIN_APP_VERSION;
 }
@@ -83,5 +89,6 @@ function featuresOf(t) {
   const per = t.perSeries ?? [];
   if (per.some((p) => p.axis === "right")) out.push("two-y-axes");
   if (per.some((p) => p.type && p.type !== (s.type ?? c.chartType))) out.push("mixed-kinds");
+  if (usesLineBars(t)) out.push("thin-lines");
   return out;
 }

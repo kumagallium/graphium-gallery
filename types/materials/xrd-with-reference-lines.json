@@ -1,0 +1,67 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "xrd-with-reference-lines",
+  "name": {
+    "en": "XRD pattern with reference peak positions",
+    "ja": "XRD パターンと参考のピーク位置"
+  },
+  "description": {
+    "en": "The measured pattern in the upper frame and reference peak positions as thin vertical lines in the lower frame, joined so they share one x axis. Series 1 is the measurement; series 2 is a list of positions and relative intensities.",
+    "ja": "上の枠に測定したパターン、下の枠に参考のピーク位置を細い縦線で並べ、縦につなげて横軸を 1 本にする。系列 1 が測定、系列 2 が位置と相対強度の一覧。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "2θ (deg)",
+        "ja": "2θ（度）"
+      },
+      "match": [
+        "2theta",
+        "2θ",
+        "two theta",
+        "angle"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "Intensity",
+        "ja": "強度"
+      },
+      "match": [
+        "intensity",
+        "counts",
+        "sample",
+        "ref"
+      ],
+      "multiple": true
+    }
+  ],
+  "config": {
+    "chartType": "line",
+    "xAxisName": "2\\it{θ} (deg)",
+    "yAxisName": "Intensity (a.u.)",
+    "xAxisKind": "value",
+    "showFrame": true,
+    "aspect": "golden",
+    "panels": {
+      "rows": 2,
+      "cols": 1,
+      "joinVertical": true
+    }
+  },
+  "seriesStyle": {
+    "lineWidth": "thin",
+    "showSymbol": false
+  },
+  "perSeries": [
+    {},
+    {
+      "type": "bar",
+      "barWidth": "line"
+    }
+  ]
+}
