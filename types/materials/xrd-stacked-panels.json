@@ -1,0 +1,62 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "xrd-stacked-panels",
+  "name": {
+    "en": "XRD patterns in stacked frames",
+    "ja": "XRD パターンを縦に並べた枠で"
+  },
+  "description": {
+    "en": "One frame per pattern, joined vertically so they share one x axis. Each keeps its own intensity scale; frames are labeled (a), (b), (c).",
+    "ja": "パターンごとに枠を分け、縦につなげて横軸を 1 本にする。強度の目盛りは枠ごと。枠には (a)(b)(c) を振る。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "2θ (deg)",
+        "ja": "2θ（度）"
+      },
+      "match": [
+        "2theta",
+        "2θ",
+        "two theta",
+        "angle"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "Intensity",
+        "ja": "強度"
+      },
+      "match": [
+        "intensity",
+        "counts",
+        "sample",
+        "ref"
+      ],
+      "multiple": true
+    }
+  ],
+  "config": {
+    "chartType": "line",
+    "xAxisName": "2\\it{θ} (deg)",
+    "yAxisName": "Intensity (a.u.)",
+    "xAxisKind": "value",
+    "showFrame": true,
+    "aspect": "square",
+    "panels": {
+      "rows": 3,
+      "cols": 1,
+      "joinVertical": true,
+      "showPanelLabels": true,
+      "labelPosition": "top-left"
+    }
+  },
+  "seriesStyle": {
+    "lineWidth": "thin",
+    "showSymbol": false
+  }
+}

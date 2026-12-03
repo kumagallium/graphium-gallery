@@ -1,0 +1,59 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "two-panels-shared-x",
+  "name": {
+    "en": "Two quantities, stacked frames",
+    "ja": "2 つの量を縦に並べた枠で"
+  },
+  "description": {
+    "en": "Two series with different units, one frame each, joined so they share the time axis.",
+    "ja": "単位の違う 2 つの系列を枠に分け、縦につなげて時間の軸を共有する。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "Time",
+        "ja": "時間"
+      },
+      "match": [
+        "time",
+        "t",
+        "min",
+        "hour"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "Value",
+        "ja": "値"
+      },
+      "match": [
+        "temperature",
+        "pressure",
+        "value"
+      ],
+      "multiple": true
+    }
+  ],
+  "config": {
+    "chartType": "line",
+    "showFrame": true,
+    "showLegend": true,
+    "aspect": "golden",
+    "panels": {
+      "rows": 2,
+      "cols": 1,
+      "joinVertical": true,
+      "showPanelLabels": true,
+      "labelPosition": "top-left"
+    }
+  },
+  "seriesStyle": {
+    "lineWidth": "medium",
+    "showSymbol": false
+  }
+}

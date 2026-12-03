@@ -1,0 +1,60 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "four-panel-grid",
+  "name": {
+    "en": "Four quantities in a 2 × 2 grid",
+    "ja": "4 つの量を 2 × 2 の枠で"
+  },
+  "description": {
+    "en": "One frame per quantity against the same variable, each with its own scale, labeled (a)–(d).",
+    "ja": "同じ変数に対する 4 つの量を枠に 1 つずつ。目盛りは枠ごとで、(a)〜(d) を振る。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "X",
+        "ja": "X"
+      },
+      "match": [
+        "x",
+        "temperature",
+        "time",
+        "composition"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "Value",
+        "ja": "値"
+      },
+      "match": [
+        "value",
+        "quantity"
+      ],
+      "multiple": true
+    }
+  ],
+  "config": {
+    "chartType": "line",
+    "showFrame": true,
+    "showLegend": true,
+    "aspect": "square",
+    "panels": {
+      "rows": 2,
+      "cols": 2,
+      "joinVertical": false,
+      "joinHorizontal": false,
+      "showPanelLabels": true,
+      "labelPosition": "top-left"
+    }
+  },
+  "seriesStyle": {
+    "lineWidth": "medium",
+    "showSymbol": true,
+    "symbolSize": "small"
+  }
+}
