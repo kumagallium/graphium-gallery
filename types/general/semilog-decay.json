@@ -1,0 +1,56 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "semilog-decay",
+  "name": {
+    "en": "Decay on a semi-log axis",
+    "ja": "減衰を片対数で"
+  },
+  "description": {
+    "en": "Log y axis, so exponential decays become straight lines and rates can be compared.",
+    "ja": "縦軸を対数にして、指数的な減衰を直線にし、速さを比べやすくする。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "Time",
+        "ja": "時間"
+      },
+      "match": [
+        "time",
+        "t",
+        "s",
+        "min"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "Signal",
+        "ja": "信号"
+      },
+      "match": [
+        "signal",
+        "count",
+        "intensity",
+        "sample"
+      ],
+      "multiple": true
+    }
+  ],
+  "config": {
+    "chartType": "scatter",
+    "showFrame": true,
+    "legendPosition": "top-right",
+    "yAxisDetail": {
+      "log": true,
+      "showGrid": true
+    }
+  },
+  "seriesStyle": {
+    "symbol": "circle",
+    "symbolSize": "small"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "tga-curve",
+  "name": {
+    "en": "Thermogravimetric curve (TGA)",
+    "ja": "熱重量曲線（TGA）"
+  },
+  "description": {
+    "en": "Remaining mass in percent against temperature, one line per sample.",
+    "ja": "温度に対する残りの質量（%）。試料ごとに 1 本。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "Temperature (°C)",
+        "ja": "温度（°C）"
+      },
+      "match": [
+        "temperature",
+        "temp",
+        "c"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "Mass (%)",
+        "ja": "質量（%）"
+      },
+      "match": [
+        "mass",
+        "weight",
+        "%"
+      ],
+      "multiple": true
+    }
+  ],
+  "config": {
+    "chartType": "line",
+    "xAxisName": "Temperature (°C)",
+    "yAxisName": "Mass (%)",
+    "xAxisKind": "value",
+    "showFrame": true,
+    "legendPosition": "inside-bottom-left"
+  },
+  "seriesStyle": {
+    "lineWidth": "medium",
+    "showSymbol": false
+  }
+}

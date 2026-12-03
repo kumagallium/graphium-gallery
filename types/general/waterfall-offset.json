@@ -1,0 +1,60 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "waterfall-offset",
+  "name": {
+    "en": "Curves over time, offset (waterfall)",
+    "ja": "時間ごとの曲線をずらして並べる"
+  },
+  "description": {
+    "en": "One curve per time point, lifted step by step so changes in shape stand out. Scale kept (not normalized).",
+    "ja": "時点ごとの曲線を少しずつずらして並べ、形の変化を見やすくする。尺度はそのまま（規格化しない）。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "X",
+        "ja": "X"
+      },
+      "match": [
+        "x",
+        "wavelength",
+        "position",
+        "energy"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "Signal",
+        "ja": "信号"
+      },
+      "match": [
+        "min",
+        "h",
+        "t=",
+        "signal"
+      ],
+      "multiple": true
+    }
+  ],
+  "config": {
+    "chartType": "line",
+    "showFrame": true,
+    "showLegend": false,
+    "stack": {
+      "enabled": true,
+      "normalize": "none",
+      "gap": 0.35,
+      "order": "first-bottom",
+      "labels": "inline",
+      "labelPosition": "top-right"
+    }
+  },
+  "seriesStyle": {
+    "lineWidth": "medium",
+    "showSymbol": false
+  }
+}

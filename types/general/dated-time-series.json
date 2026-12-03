@@ -1,0 +1,56 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "dated-time-series",
+  "name": {
+    "en": "Dated time series",
+    "ja": "日付の時系列"
+  },
+  "description": {
+    "en": "Dates on a time axis, thin lines without markers and a light grid.",
+    "ja": "日付を時間の軸に。マーカーなしの細い線と、薄い目盛り線。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "Date",
+        "ja": "日付"
+      },
+      "match": [
+        "date",
+        "day",
+        "time",
+        "datetime"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "Value",
+        "ja": "値"
+      },
+      "match": [
+        "value",
+        "temperature",
+        "count",
+        "level"
+      ],
+      "multiple": true
+    }
+  ],
+  "config": {
+    "chartType": "line",
+    "xAxisKind": "time",
+    "showFrame": false,
+    "legendPosition": "top-right",
+    "yAxisDetail": {
+      "showGrid": true
+    }
+  },
+  "seriesStyle": {
+    "lineWidth": "thin",
+    "showSymbol": false
+  }
+}

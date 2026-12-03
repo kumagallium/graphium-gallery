@@ -1,0 +1,55 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "grouped-bars",
+  "name": {
+    "en": "Grouped bars",
+    "ja": "グループ化した棒グラフ"
+  },
+  "description": {
+    "en": "Several series side by side for each category, legend on top.",
+    "ja": "カテゴリごとに複数の系列を横に並べる。凡例は上。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "Category",
+        "ja": "カテゴリ"
+      },
+      "match": [
+        "category",
+        "group",
+        "condition",
+        "month"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "Value",
+        "ja": "値"
+      },
+      "match": [
+        "value",
+        "trial",
+        "batch",
+        "series"
+      ],
+      "multiple": true
+    }
+  ],
+  "config": {
+    "chartType": "bar",
+    "xAxisKind": "category",
+    "showFrame": false,
+    "legendPosition": "top-right",
+    "yAxisDetail": {
+      "showGrid": true
+    }
+  },
+  "seriesStyle": {
+    "barWidth": "auto"
+  }
+}

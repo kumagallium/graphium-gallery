@@ -1,0 +1,53 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "arrhenius-plot",
+  "name": {
+    "en": "Arrhenius plot",
+    "ja": "アレニウスプロット"
+  },
+  "description": {
+    "en": "ln k against 1000/T as points, so activation energies compare as slopes.",
+    "ja": "1000/T に対する ln k を点で。傾きで活性化エネルギーを比べる。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "1000/T (K⁻¹)",
+        "ja": "1000/T（K⁻¹）"
+      },
+      "match": [
+        "1000/t",
+        "inverse temperature",
+        "1/t"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "ln k",
+        "ja": "ln k"
+      },
+      "match": [
+        "ln k",
+        "lnk",
+        "ln(k)",
+        "rate"
+      ],
+      "multiple": true
+    }
+  ],
+  "config": {
+    "chartType": "scatter",
+    "xAxisName": "1000/\\it{T} (K^{-1})",
+    "yAxisName": "ln \\it{k}",
+    "showFrame": true,
+    "legendPosition": "top-right"
+  },
+  "seriesStyle": {
+    "symbol": "emptyCircle",
+    "symbolSize": "medium"
+  }
+}

@@ -21,7 +21,10 @@ rmSync(dist, { recursive: true, force: true });
 mkdirSync(join(dist, "types"), { recursive: true });
 
 const types = [];
-for (const field of readdirSync(join(root, "types")).sort()) {
+// 並びは fields.json の順（汎用 → 分野）。fields.json に無いフォルダは検証で落ちるので、ここでは考えない
+const fieldOrder = Object.keys(fields);
+const folders = readdirSync(join(root, "types")).sort((a, b) => fieldOrder.indexOf(a) - fieldOrder.indexOf(b));
+for (const field of folders) {
   const dir = join(root, "types", field);
   if (!statSync(dir).isDirectory()) continue;
   for (const file of readdirSync(dir).filter((f) => f.endsWith(".json")).sort()) {

@@ -1,0 +1,61 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "raman-offset-stack",
+  "name": {
+    "en": "Raman spectra stacked with offsets",
+    "ja": "ラマンスペクトルをずらして重ねる"
+  },
+  "description": {
+    "en": "Spectra from several spots or conditions, normalized and lifted into rows, names on the plot.",
+    "ja": "場所や条件ごとのスペクトルを規格化して段にずらし、名前を図の中に書く。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "Raman shift (cm⁻¹)",
+        "ja": "ラマンシフト（cm⁻¹）"
+      },
+      "match": [
+        "raman shift",
+        "shift",
+        "cm-1"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "Intensity",
+        "ja": "強度"
+      },
+      "match": [
+        "intensity",
+        "spot",
+        "counts"
+      ],
+      "multiple": true
+    }
+  ],
+  "config": {
+    "chartType": "line",
+    "xAxisName": "Raman shift (cm^{-1})",
+    "yAxisName": "Intensity (a.u.)",
+    "xAxisKind": "value",
+    "showFrame": true,
+    "showLegend": false,
+    "stack": {
+      "enabled": true,
+      "normalize": "max",
+      "gap": 1.1,
+      "order": "first-bottom",
+      "labels": "inline",
+      "labelPosition": "top-right"
+    }
+  },
+  "seriesStyle": {
+    "lineWidth": "thin",
+    "showSymbol": false
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "ftir-offset-stack",
+  "name": {
+    "en": "FTIR spectra stacked with offsets",
+    "ja": "FTIR スペクトルをずらして重ねる"
+  },
+  "description": {
+    "en": "Several spectra, each normalized and lifted into its own row, wavenumber from high to low.",
+    "ja": "複数のスペクトルを規格化して段にずらす。波数は大きい方から小さい方へ。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "Wavenumber (cm⁻¹)",
+        "ja": "波数（cm⁻¹）"
+      },
+      "match": [
+        "wavenumber",
+        "cm-1",
+        "wn"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "Absorbance",
+        "ja": "吸光度"
+      },
+      "match": [
+        "absorbance",
+        "abs",
+        "sample",
+        "film"
+      ],
+      "multiple": true
+    }
+  ],
+  "config": {
+    "chartType": "line",
+    "xAxisName": "Wavenumber (cm^{-1})",
+    "yAxisName": "Absorbance (a.u.)",
+    "xAxisKind": "value",
+    "showFrame": true,
+    "showLegend": false,
+    "xAxisDetail": {
+      "inverse": true
+    },
+    "stack": {
+      "enabled": true,
+      "normalize": "max",
+      "gap": 1.1,
+      "order": "first-bottom",
+      "labels": "inline",
+      "labelPosition": "top-right"
+    }
+  },
+  "seriesStyle": {
+    "lineWidth": "thin",
+    "showSymbol": false
+  }
+}

@@ -5,7 +5,7 @@ const TEXT = {
   en: {
     title: "Graphium Gallery",
     lead: "Chart figure types for Graphium. Each type is a small JSON of axis and appearance settings — no code, no data.",
-    howtoTitle: "Using a type in Graphium",
+    stats: "{types} figure types · {fields} fields · every preview drawn by Graphium itself",
     howto1: "Download the type's JSON below.",
     howto2: "In Graphium, open a chart's settings. In the Figure type row, choose More → Import from JSON.",
     howto3: "Pick the type and press Apply.",
@@ -22,7 +22,7 @@ const TEXT = {
   ja: {
     title: "Graphium ギャラリー",
     lead: "Graphium のチャートに当てる「図の型」を集めた場所です。型は、軸と見た目の設定だけの小さな JSON です。コードもデータも入っていません。",
-    howtoTitle: "Graphium で使うには",
+    stats: "{types} の型 · {fields} の分野 · 見本の図はすべて Graphium 自身が描いたもの",
     howto1: "下の型の JSON をダウンロードします。",
     howto2: "Graphium でチャートの設定を開き、図の型の行の「その他」→「JSON から読み込む」を選びます。",
     howto3: "型を選んで「当てる」を押します。",
@@ -77,6 +77,18 @@ function renderStatic() {
   document.title = t("title");
   for (const node of document.querySelectorAll("[data-i18n]")) node.textContent = t(node.dataset.i18n);
   document.getElementById("lang").textContent = t("lang");
+  renderStats();
+}
+
+/** 上の帯の「〇 の型 · 〇 の分野」 */
+function renderStats() {
+  const node = document.getElementById("stats");
+  if (!index) {
+    node.textContent = "";
+    return;
+  }
+  const fields = new Set(index.types.map((x) => x.field)).size;
+  node.textContent = t("stats").replace("{types}", String(index.types.length)).replace("{fields}", String(fields));
 }
 
 function renderFilters() {
@@ -87,6 +99,8 @@ function renderFilters() {
   const keys = ["all", ...Object.keys(index.fields).filter((k) => used.has(k))];
   for (const key of keys) {
     const b = el("button", "chip" + (key === field ? " on" : ""), key === "all" ? t("all") : pick(index.fields[key]));
+    const n = key === "all" ? index.types.length : index.types.filter((x) => x.field === key).length;
+    b.append(el("span", "count", String(n)));
     b.type = "button";
     b.setAttribute("aria-pressed", String(key === field));
     b.addEventListener("click", () => {
@@ -119,16 +133,18 @@ function renderCards() {
       figure.append(img);
       card.append(figure);
     }
+    const body = el("div", "body");
+    card.append(body);
     const head = el("div", "card-head");
     head.append(el("h3", "", pick(type.name)), el("span", "field", pick(index.fields[type.field])));
-    card.append(head);
-    if (type.description) card.append(el("p", "desc", pick(type.description)));
+    body.append(head);
+    if (type.description) body.append(el("p", "desc", pick(type.description)));
     const feats = el("ul", "feats");
     for (const f of type.features ?? []) {
       const label = FEATURE_LABELS[lang][f];
       if (label) feats.append(el("li", "", label));
     }
-    card.append(feats);
+    body.append(feats);
     const actions = el("div", "actions");
     const dl = el("a", "button primary", t("download"));
     dl.href = type.path;
@@ -136,7 +152,7 @@ function renderCards() {
     const view = el("a", "button", t("view"));
     view.href = type.path;
     actions.append(dl, view, el("span", "meta", `${type.id} · ${t("version")}${type.version}`));
-    card.append(actions);
+    body.append(actions);
     main.append(card);
   }
 }
@@ -157,6 +173,7 @@ fetch("index.json")
   })
   .then((data) => {
     index = data;
+    renderStats();
     renderFilters();
     renderCards();
   })

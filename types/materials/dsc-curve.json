@@ -1,0 +1,55 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "dsc-curve",
+  "name": {
+    "en": "DSC curve",
+    "ja": "DSC 曲線"
+  },
+  "description": {
+    "en": "Heat flow against temperature, thin line, light grid for reading peak positions.",
+    "ja": "温度に対する熱流。細い線と薄い目盛り線で、ピークの位置を読みやすく。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "Temperature (°C)",
+        "ja": "温度（°C）"
+      },
+      "match": [
+        "temperature",
+        "temp"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "Heat flow (mW)",
+        "ja": "熱流（mW）"
+      },
+      "match": [
+        "heat flow",
+        "mw",
+        "dsc"
+      ],
+      "multiple": true
+    }
+  ],
+  "config": {
+    "chartType": "line",
+    "xAxisName": "Temperature (°C)",
+    "yAxisName": "Heat flow (mW) ← exo",
+    "xAxisKind": "value",
+    "showFrame": true,
+    "showLegend": false,
+    "xAxisDetail": {
+      "showGrid": true
+    }
+  },
+  "seriesStyle": {
+    "lineWidth": "thin",
+    "showSymbol": false
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "stress-strain",
+  "name": {
+    "en": "Stress–strain curves",
+    "ja": "応力–ひずみ曲線"
+  },
+  "description": {
+    "en": "Stress against strain for several specimens, drawn in measured order, legend inside.",
+    "ja": "試験片ごとのひずみに対する応力を、測った順で描く。凡例は枠の中。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "Strain (%)",
+        "ja": "ひずみ（%）"
+      },
+      "match": [
+        "strain",
+        "elongation"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "Stress (MPa)",
+        "ja": "応力（MPa）"
+      },
+      "match": [
+        "stress",
+        "mpa",
+        "specimen"
+      ],
+      "multiple": true
+    }
+  ],
+  "config": {
+    "chartType": "line",
+    "xAxisName": "Strain (%)",
+    "yAxisName": "Stress (MPa)",
+    "xAxisKind": "value",
+    "showFrame": true,
+    "legendPosition": "inside-top-left"
+  },
+  "seriesStyle": {
+    "connect": "data",
+    "lineWidth": "medium",
+    "showSymbol": false
+  }
+}

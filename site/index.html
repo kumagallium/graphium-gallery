@@ -11,23 +11,23 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <header class="top">
-      <div class="brand">
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="hero-top">
+          <a class="brand" href="https://kumagallium.github.io/Graphium/">Graphium</a>
+          <button type="button" id="lang" class="lang" aria-label="Language"></button>
+        </div>
         <h1 data-i18n="title">Graphium Gallery</h1>
         <p class="lead" data-i18n="lead"></p>
+        <p class="stats" id="stats" aria-live="polite"></p>
+        <ol class="steps">
+          <li><span class="num">1</span><span data-i18n="howto1"></span></li>
+          <li><span class="num">2</span><span data-i18n="howto2"></span></li>
+          <li><span class="num">3</span><span data-i18n="howto3"></span></li>
+        </ol>
+        <p class="note" data-i18n="howtoNote"></p>
       </div>
-      <button type="button" id="lang" class="lang" aria-label="Language"></button>
     </header>
-
-    <section class="howto" aria-labelledby="howto-title">
-      <h2 id="howto-title" data-i18n="howtoTitle"></h2>
-      <ol>
-        <li data-i18n="howto1"></li>
-        <li data-i18n="howto2"></li>
-        <li data-i18n="howto3"></li>
-      </ol>
-      <p class="note" data-i18n="howtoNote"></p>
-    </section>
 
     <nav class="filters" id="filters" aria-label="Fields"></nav>
     <main id="cards" class="cards" aria-live="polite"></main>

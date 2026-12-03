@@ -36,6 +36,22 @@ function norm(s: string): string {
 const WIDTH = 560;
 
 const echarts = await loadECharts();
+// サーバー側の ECharts は文字の幅を測れず、短く見積もる（凡例や目盛りの文字が重なる）。
+// ブラウザの描画に近い幅を、文字の種類ごとの目安で返す
+echarts.setPlatformAPI({
+  measureText(text: string, font?: string) {
+    const size = Number(/(\d+(?:\.\d+)?)px/.exec(font ?? "")?.[1] ?? 12);
+    let w = 0;
+    for (const ch of text) {
+      if (/[　-鿿＀-￯]/.test(ch)) w += 1.0;
+      else if (ch === " ") w += 0.3;
+      else if (/[A-Z0-9]/.test(ch)) w += 0.64;
+      else if (/[a-z]/.test(ch)) w += 0.55;
+      else w += 0.45;
+    }
+    return { width: w * size };
+  },
+});
 let count = 0;
 const missing: string[] = [];
 
