@@ -47,7 +47,7 @@ const FEATURE_LABELS = {
     "row-order": "Row order", step: "Step", area: "Filled", "error-bars": "Error bars",
     offset: "Offset rows", panels: "Panels",
     stacked: "Stacked", "two-y-axes": "Two Y axes", "mixed-kinds": "Bars + line",
-    "thin-lines": "Thin vertical lines", marks: "Reference lines",
+    "thin-lines": "Thin vertical lines", marks: "Reference lines", grouped: "Split by group",
   },
   ja: {
     "chart:line": "折れ線", "chart:scatter": "散布図", "chart:bar": "縦棒", "chart:histogram": "分布", "chart:box": "箱ひげ図",
@@ -55,7 +55,7 @@ const FEATURE_LABELS = {
     "row-order": "行の順につなぐ", step: "階段状", area: "塗り", "error-bars": "誤差棒",
     offset: "ずらして重ねる", panels: "枠の分割",
     stacked: "積み上げ", "two-y-axes": "左右の Y 軸", "mixed-kinds": "棒と線",
-    "thin-lines": "細い縦線", marks: "目印の線",
+    "thin-lines": "細い縦線", marks: "目印の線", grouped: "グループで分ける",
   },
 };
 

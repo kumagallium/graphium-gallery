@@ -16,7 +16,7 @@ Applying copies the settings into your chart. Your series, names and colors stay
 
 - Chart kind, axis names, axis kind and ranges, reversed or log axes, equal aspect, legend and frame
 - Series style: line type and width, markers, connecting by row order, step, fill
-- Column-name hints (`slots`) for X, Y and an error column
+- Column-name hints (`slots`) for X, Y, an error column, and the group column of a box plot
 
 A type can never point at data, captions or other notes, and Graphium re-validates every type it reads. The format is defined by Graphium's [`chart-type.ts`](https://github.com/kumagallium/Graphium/blob/main/src/blocks/chart/chart-type.ts).
 

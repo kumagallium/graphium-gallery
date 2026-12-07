@@ -63,8 +63,9 @@ function usesLineBars(t) {
   return [t.seriesStyle ?? {}, ...(t.perSeries ?? [])].some((s) => s.barWidth === "line");
 }
 
-/** その型を読める Graphium の版。枠の分割（panels）は v0.186.0、積み上げと系列ごとの上書き（perSeries）は v0.187.0、棒の幅「線」は v0.189.0、箱ひげ図は v0.197.0 から */
+/** その型を読める Graphium の版。枠の分割（panels）は v0.186.0、積み上げと系列ごとの上書き（perSeries）は v0.187.0、棒の幅「線」は v0.189.0、箱ひげ図は v0.197.0、グループの列の手がかり（group スロット）は v0.198.2 から */
 function minAppVersionOf(t) {
+  if ((t.slots ?? []).some((slot) => slot.role === "group")) return "0.198.2";
   if (t.config?.chartType === "box") return "0.197.0";
   if (usesLineBars(t)) return "0.189.0";
   if (t.perSeries || t.seriesStyle?.stacked) return "0.187.0";
@@ -92,5 +93,6 @@ function featuresOf(t) {
   if (per.some((p) => p.type && p.type !== (s.type ?? c.chartType))) out.push("mixed-kinds");
   if (usesLineBars(t)) out.push("thin-lines");
   if ((c.marks ?? []).length > 0) out.push("marks");
+  if ((t.slots ?? []).some((slot) => slot.role === "group")) out.push("grouped");
   return out;
 }

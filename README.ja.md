@@ -16,7 +16,7 @@
 
 - チャートの種類、軸名、軸の種類と範囲、軸の逆向き・対数、縦横の目盛りをそろえる、凡例と枠
 - 系列のスタイル: 線の種類と太さ、マーカー、表の行の順につなぐ、階段状、塗り
-- X・Y・誤差の列を探すための列名の手がかり（`slots`）
+- X・Y・誤差の列と、箱ひげ図のグループの列を探すための列名の手がかり（`slots`）
 
 型は、データ・キャプション・ほかのノートを指せません。Graphium は読み込んだ型を毎回検証し直します。形式の正本は Graphium の [`chart-type.ts`](https://github.com/kumagallium/Graphium/blob/main/src/blocks/chart/chart-type.ts) です。
 

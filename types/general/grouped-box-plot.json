@@ -1,0 +1,50 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "grouped-box-plot",
+  "name": {
+    "en": "Grouped box plot",
+    "ja": "グループで分けた箱ひげ図"
+  },
+  "description": {
+    "en": "Box plots split by a group column, with one box per series side by side in each group, to compare two factors at once.",
+    "ja": "グループの列で箱を分け、グループごとに系列の箱を横に並べる。2 つの要因を一度に見比べる。"
+  },
+  "slots": [
+    {
+      "role": "group",
+      "label": {
+        "en": "Group",
+        "ja": "グループ"
+      },
+      "match": [
+        "group",
+        "condition",
+        "category",
+        "treatment",
+        "type"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "Value",
+        "ja": "値"
+      },
+      "match": [
+        "value",
+        "series",
+        "measure"
+      ],
+      "multiple": true
+    }
+  ],
+  "config": {
+    "chartType": "box",
+    "yAxisName": "Value",
+    "showFrame": true,
+    "showLegend": true
+  },
+  "seriesStyle": {}
+}

@@ -77,7 +77,12 @@ for (const field of readdirSync(join(root, "types"))) {
     const errorHints = (type.slots ?? [])
       .filter((s: any) => s.role === "error")
       .flatMap((s: any) => s.match.map(norm));
-    const yColumns = headers.slice(1).filter((h) => !errorHints.some((m: string) => m && norm(h).includes(m)));
+    // グループの列の手がかり（箱ひげ図）に合う列も、系列にしない。型がグループとして割り当てる
+    const groupHints = (type.slots ?? [])
+      .filter((s: any) => s.role === "group")
+      .flatMap((s: any) => s.match.map(norm));
+    const isHint = (h: string) => [...errorHints, ...groupHints].some((m: string) => m && norm(h).includes(m));
+    const yColumns = headers.filter((h, i) => (i > 0 || groupHints.length > 0) && !isHint(h));
     const start = {
       ...DEFAULT_CHART_CONFIG,
       series: yColumns.map((y) => ({ sourceBlockId: "sample", xColumn: headers[0], yColumn: y, label: y })),
@@ -89,6 +94,7 @@ for (const field of readdirSync(join(root, "types"))) {
       yColumn: s.yColumn,
       ...(s.errorColumn ? { errorColumn: s.errorColumn } : {}),
       ...(s.connect === "data" && (s.type ?? config.chartType) === "line" ? { connect: "data" } : {}),
+      ...(config.chartType === "box" ? { ...(s.groupColumn ? { groupColumn: s.groupColumn } : {}), label: s.label ?? s.yColumn } : {}),
     }));
     const result = buildChartData({
       chartType: config.chartType,
