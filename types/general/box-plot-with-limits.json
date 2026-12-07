@@ -1,0 +1,63 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "box-plot-with-limits",
+  "name": {
+    "en": "Box plot with limit lines",
+    "ja": "上限・下限の線つき箱ひげ図"
+  },
+  "description": {
+    "en": "Box plots per column with an upper and a lower limit line, to see which conditions stay within the limits. Change the two values to your own limits.",
+    "ja": "列ごとの箱ひげ図に、上限と下限の線を重ねる。どの条件が範囲に収まっているかを見る。2 本の線の値は、自分の上限・下限に書き換える。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "(unused)",
+        "ja": "（使わない）"
+      },
+      "match": [
+        "run",
+        "id",
+        "index",
+        "n"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "Condition",
+        "ja": "条件"
+      },
+      "match": [
+        "lot",
+        "condition",
+        "batch",
+        "group",
+        "sample",
+        "value"
+      ],
+      "multiple": true
+    }
+  ],
+  "config": {
+    "chartType": "box",
+    "yAxisName": "Value",
+    "showFrame": true,
+    "marks": [
+      {
+        "kind": "y-line",
+        "value": "12",
+        "label": "Upper limit"
+      },
+      {
+        "kind": "y-line",
+        "value": "9",
+        "label": "Lower limit"
+      }
+    ]
+  },
+  "seriesStyle": {}
+}

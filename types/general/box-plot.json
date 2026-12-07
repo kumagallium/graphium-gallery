@@ -1,0 +1,51 @@
+{
+  "format": "graphium-chart-type",
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "id": "box-plot",
+  "name": {
+    "en": "Box plot",
+    "ja": "箱ひげ図"
+  },
+  "description": {
+    "en": "Spread of repeated measurements, one box per column: median, quartiles, whiskers and outliers.",
+    "ja": "繰り返し測った値のばらつきを、列ごとに 1 つの箱で見比べる。中央値・四分位・ひげ・外れ値が出る。"
+  },
+  "slots": [
+    {
+      "role": "x",
+      "label": {
+        "en": "(unused)",
+        "ja": "（使わない）"
+      },
+      "match": [
+        "run",
+        "id",
+        "index",
+        "n"
+      ]
+    },
+    {
+      "role": "y",
+      "label": {
+        "en": "Condition",
+        "ja": "条件"
+      },
+      "match": [
+        "lot",
+        "condition",
+        "batch",
+        "group",
+        "sample",
+        "value"
+      ],
+      "multiple": true
+    }
+  ],
+  "config": {
+    "chartType": "box",
+    "yAxisName": "Value",
+    "showFrame": true
+  },
+  "seriesStyle": {}
+}
